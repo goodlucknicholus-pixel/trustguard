@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1220">
+<meta name="description" content="TrustGuard helps people review suspicious links and messages and learn safer online habits.">
+<title>TrustGuard — Pause. Check. Stay safer.</title>
+<style>
+:root{--bg:#0a1220;--panel:#111d30;--panel2:#17263d;--line:#2b3d57;--text:#edf4ff;--muted:#aab8cc;--cyan:#69d8e8;--blue:#8ba4ff;--green:#7de0b3;--amber:#ffd17b;--red:#ff8e9c;--r:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1c3a62 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}.wrap{width:min(1120px,calc(100% - 32px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:#0a1220ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:18px}.mark{width:35px;height:35px;border-radius:11px;display:grid;place-items:center;color:#071321;background:linear-gradient(135deg,var(--cyan),var(--blue));font-weight:950}.links{display:flex;align-items:center;gap:22px}.links a{font-size:13px;color:var(--muted)}.links a:hover{color:white}
+.btn{border:0;border-radius:12px;padding:12px 17px;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#071321;font-weight:800;cursor:pointer;display:inline-flex;justify-content:center;align-items:center;gap:8px}.btn:hover{filter:brightness(1.07)}.btn:disabled{opacity:.65;cursor:wait}.btn.outline{background:transparent;color:var(--text);border:1px solid var(--line)}.btn.small{padding:9px 13px;font-size:13px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;padding:70px 0 55px}.eyebrow{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:850;color:var(--cyan)}h1{font-size:clamp(42px,6vw,67px);line-height:1.02;letter-spacing:-2.5px;margin:15px 0}.accent{color:var(--cyan)}.lead{max-width:580px;color:var(--muted);font-size:17px}.actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:25px}.tiny{font-size:11px;color:var(--muted);margin-top:14px}
+.preview{border:1px solid #344d6d;border-radius:24px;padding:22px;background:linear-gradient(145deg,#172943,#0e192b);box-shadow:0 24px 70px #0005}.previewtop{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.7px}.pill{border-radius:99px;padding:5px 9px;background:#163a34;color:var(--green);font-size:10px}.bigshield{height:92px;width:92px;border-radius:27px;margin:27px auto 15px;display:grid;place-items:center;background:linear-gradient(145deg,#23516a,#2c3e76);font-size:42px}.preview h3{text-align:center;margin:0;font-size:20px}.preview p{text-align:center;color:var(--muted);font-size:12px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}.stat{padding:13px;background:#0b1728;border:1px solid var(--line);border-radius:13px}.stat b{display:block;font-size:13px}.stat small{color:var(--muted);font-size:11px}
+section{scroll-margin-top:85px}.section{padding:45px 0}.sectionhead{max-width:690px;margin-bottom:22px}.sectionhead h2{font-size:clamp(27px,4vw,37px);letter-spacing:-1px;margin:7px 0}.sectionhead p{margin:0;color:var(--muted)}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{border:1px solid var(--line);background:linear-gradient(155deg,#14233a,#101a2b);border-radius:var(--r);padding:22px}.card h3{font-size:19px;margin:0 0 4px}.desc{font-size:12px;color:var(--muted);margin:0 0 16px}.label{display:block;font-size:12px;font-weight:750;margin:13px 0 6px}input,textarea{width:100%;border:1px solid #344a66;background:#091321;color:var(--text);border-radius:11px;padding:13px;outline:none}input:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #69d8e81c}textarea{min-height:115px;resize:vertical}.card .btn{width:100%;margin-top:12px}.result{display:none;margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#0b1727}.result.show{display:block}.result strong{display:block;margin-bottom:4px}.result p{margin:0;color:var(--muted);font-size:12px}.result ul{padding-left:19px;margin:8px 0 0;color:var(--muted);font-size:12px}.warn{border-color:#8a6833}.safe{border-color:#286b59}.bad{border-color:#8d4654}.disclaimer{font-size:10px;color:var(--muted);margin:9px 0 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tile{border:1px solid var(--line);border-radius:16px;padding:19px;background:var(--panel)}.tile .emoji{font-size:23px}.tile h3{font-size:16px;margin:8px 0 4px}.tile p{font-size:12px;color:var(--muted);margin:0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.step{padding:15px 17px;border-left:2px solid #47789a}.step b{color:var(--cyan);font-size:11px;letter-spacing:1px}.step h3{margin:6px 0}.step p{font-size:12px;color:var(--muted);margin:0}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:12px}.faq details{border:1px solid var(--line);border-radius:13px;padding:15px;background:var(--panel)}.faq summary{font-weight:750;cursor:pointer}.faq p{color:var(--muted);font-size:12px;margin-bottom:0}
+.banner{padding:26px;border:1px solid #355273;border-radius:20px;background:linear-gradient(120deg,#153047,#1c2d51);display:flex;align-items:center;justify-content:space-between;gap:20px}.banner h2{margin:0 0 5px}.banner p{margin:0;color:var(--muted);font-size:13px}
+footer{border-top:1px solid var(--line);margin-top:35px;padding:25px 0 35px;color:var(--muted);font-size:11px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.mobilemenu{display:none}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:45px;gap:27px}.links{display:none}.tools{grid-template-columns:1fr}.grid3,.steps{grid-template-columns:1fr 1fr}.faq{grid-template-columns:1fr}}
+@media(max-width:500px){.wrap{width:calc(100% - 26px)}h1{letter-spacing:-1.7px}.grid3,.steps{grid-template-columns:1fr}.card{padding:17px}.banner{display:block}.banner .btn{width:100%;margin-top:16px}.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#home"><span class="mark">T</span> TrustGuard</a>
+<nav class="links" aria-label="Main navigation"><a href="#check">Check a link</a><a href="#message">Check a message</a><a href="#learn">Learn</a><a href="#faq">FAQ</a></nav>
+<a class="btn small" href="#check">Try free <span aria-hidden="true">→</span></a>
+</div></header>
+<main id="home">
+<section class="wrap hero">
+<div><div class="eyebrow">● Your everyday online safety companion</div><h1>Pause. Check.<br><span class="accent">Stay safer.</span></h1>
+<p class="lead">Make more confident decisions online. Review suspicious links and messages for common warning signs, then learn how to verify requests before you act.</p>
+<div class="actions"><a class="btn" href="#check">Check a link <span>→</span></a><a class="btn outline" href="#learn">Explore safety tips</a></div>
+<p class="tiny">Free checks · No account needed · Message text stays local; link scans are sent to URLhaus</p></div>
+<div class="preview"><div class="previewtop"><span>TRUSTGUARD / PERSONAL</span><span class="pill">● READY</span></div><div class="bigshield" aria-hidden="true">🛡️</div><h3>Think before you trust</h3><p>Slow down, look for clues, verify independently.</p><div class="stats"><div class="stat"><b>🔗 Link review</b><small>Spot address warning signs</small></div><div class="stat"><b>✉️ Message review</b><small>Notice suspicious wording</small></div></div></div>
+</section>
+<section class="wrap section" id="check"><div class="sectionhead"><div class="eyebrow">01 / Link review</div><h2>Check a website address.</h2><p>Check the submitted address against URLhaus, a threat-intelligence database tracking URLs used to distribute malware.</p></div>
+<div class="card">
+<h3>🔗 Threat-intelligence link scanner</h3>
+<p class="desc">Submit a URL to check whether URLhaus currently has a matching malware-distribution record.</p>
+<label class="label" for="url">Website address</label>
+<input id="url" type="text" inputmode="url" autocomplete="off" maxlength="2048" placeholder="example.com or https://example.com">
+<button class="btn" id="urlButton">Scan address →</button>
+<div class="result" id="urlResult" role="status" aria-live="polite"></div>
+<p class="disclaimer">Privacy notice: when you press Scan, the address you enter is sent to URLhaus for lookup. Do not scan private, personal, or confidential links. TrustGuard does not open the submitted website.</p>
+<p class="disclaimer" id="scannerServiceStatus">Checking scanner service…</p>
+</div>
+</section>
+<section class="wrap section" id="message"><div class="sectionhead"><div class="eyebrow">02 / Message review</div><h2>Review a suspicious message.</h2><p>Look for common scam tactics such as urgency, unexpected prizes, and requests for private codes.</p></div>
+<div class="card"><h3>✉️ Message warning checker</h3><p class="desc">Remove names, phone numbers, account details, and codes before pasting.</p><label class="label" for="messageText">Message text</label><textarea id="messageText" placeholder="Paste the message here..."></textarea><button class="btn" id="messageButton">Review message →</button><div class="result" id="messageResult" role="status" aria-live="polite"></div><p class="disclaimer">Text is analysed locally in this browser using simple phrase matching. It cannot authenticate the sender.</p></div>
+</section>
+<section class="wrap section" id="learn"><div class="sectionhead"><div class="eyebrow">03 / Learn</div><h2>Six habits that help protect you.</h2><p>Good security starts with simple habits repeated consistently.</p></div>
+<div class="grid3">
+<div class="tile"><div class="emoji">🔐</div><h3>Use unique passwords</h3><p>Use a different strong password for each important account. A reputable password manager can help.</p></div>
+<div class="tile"><div class="emoji">🧭</div><h3>Go to the official source</h3><p>Open services through their official app or an address you already know, not a message link.</p></div>
+<div class="tile"><div class="emoji">⏳</div><h3>Slow down</h3><p>Urgent threats, countdowns, or pressure to act immediately deserve extra scrutiny.</p></div>
+<div class="tile"><div class="emoji">🔑</div><h3>Keep codes private</h3><p>Never share passwords, one-time passcodes, recovery phrases, or authentication approvals.</p></div>
+<div class="tile"><div class="emoji">💳</div><h3>Verify payment changes</h3><p>Confirm unexpected invoices or changed payment details through a separate trusted channel.</p></div>
+<div class="tile"><div class="emoji">📣</div><h3>Report suspicious activity</h3><p>Use the service's official reporting process. Contact your bank quickly if an account or payment is affected.</p></div>
+</div></section>
+<section class="wrap section" id="faq"><div class="sectionhead"><div class="eyebrow">04 / Common questions</div><h2>Know what this tool can do.</h2></div>
+<div class="faq">
+<details><summary>Does TrustGuard guarantee a link is safe?</summary><p>No. URLhaus focuses on URLs associated with malware distribution. A result with no match only means URLhaus returned no record for that lookup. It does not prove a site is safe, and it does not comprehensively detect phishing, fraud, or harmful content.</p></details>
+<details><summary>Are my checks uploaded?</summary><p>The message checker runs in your browser. For a link scan, the URL you submit is sent to the URLhaus service through the TrustGuard backend. Do not submit private or confidential links.</p></details>
+<details><summary>What should I do if a message looks suspicious?</summary><p>Don't reply, click, pay, or share codes. Verify the request using contact details from the organisation's official website or app.</p></details>
+<details><summary>Can a genuine message trigger a warning?</summary><p>Yes. Keyword-based checks can make mistakes. Treat results as clues and verify independently.</p></details>
+</div></section>
+<section class="wrap section"><div class="banner"><div><h2>When in doubt, verify independently.</h2><p>Don't use the contact details in a suspicious message. Find the organisation's official channel yourself.</p></div><a class="btn" href="#check">Review a link →</a></div></section>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> TrustGuard · Pause. Check. Stay safer.</span><span>Educational prototype · URLhaus malware lookup · Not a security guarantee</span></div></footer>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+byId("year").textContent = new Date().getFullYear();
+function resultBox(el, type, title, details) {
+  el.className = "result show " + type;
+  el.replaceChildren();
+  const heading = document.createElement("strong");
+  heading.textContent = title;
+  const paragraph = document.createElement("p");
+  paragraph.textContent = details;
+  el.append(heading, paragraph);
+}
+async function scanUrl() {
+  const value = byId("url").value.trim();
+  const out = byId("urlResult");
+  const button = byId("urlButton");
+  if (!value) return resultBox(out,"warn","Enter a website address","Paste an address such as example.com.");
+  let parsed;
+  try {
+    const candidate = /^[a-z][a-z\d+.-]*:/i.test(value) ? value : "https://" + value;
+    parsed = new URL(candidate);
+    if (!["http:","https:"].includes(parsed.protocol) || !parsed.hostname.includes(".") || parsed.username || parsed.password) throw new Error("Invalid web URL");
+  } catch {
+    return resultBox(out,"bad","That address could not be reviewed","Enter a normal http or https website address. Links containing embedded usernames or passwords are not accepted.");
+  }
+  if (parsed.hostname === "localhost" || parsed.hostname.endsWith(".localhost")) {
+    return resultBox(out,"warn","Local addresses cannot be checked","Enter a public website address instead.");
+  }
+  const normalized = parsed.href;
+  button.disabled = true;
+  button.textContent = "Checking threat intelligence…";
+  resultBox(out,"warn","Scan in progress","Sending the address to URLhaus for a database lookup. The website itself will not be opened.");
+  try {
+    const response = await fetch("/api/scan", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({url: normalized})
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      const message = data.error || "The scanner service could not complete the lookup.";
+      if (response.status === 503) {
+        resultBox(out,"warn","Scanner setup required",message + " Configure the URLhaus API key on the local server, then restart it.");
+      } else if (response.status === 429) {
+        resultBox(out,"warn","Please wait before scanning again",message);
+      } else {
+        resultBox(out,"bad","Scan could not be completed",message);
+      }
+      return;
+    }
+    if (data.status === "listed") {
+      resultBox(out,"bad","⚠ Known malware URL record found",
+        "URLhaus reports this URL in its malware database. Threat: " + (data.threat || "Malware distribution") +
+        ". Record status: " + (data.url_status || "Not supplied") +
+        (data.date_added ? ". Date added: " + data.date_added : "") +
+        (data.tags && data.tags.length ? ". Tags: " + data.tags.join(", ") : "") +
+        ". Do not visit the address or download anything from it.");
+    } else if (data.status === "not_listed") {
+      resultBox(out,"safe","No matching URLhaus record found",
+        "URLhaus returned no record for this address. This is not a clean bill of health: the site could still be phishing, fraudulent, newly created, or otherwise harmful. Verify it independently.");
+    } else {
+      resultBox(out,"warn","No decisive result",data.message || "The provider did not return a definitive result. Try again later.");
+    }
+  } catch (error) {
+    resultBox(out,"bad","Cannot reach the TrustGuard scanner",
+      "Make sure you opened TrustGuard through the local server (not by double-clicking the HTML file), and that the server is running. " +
+      "If the server is running, check your internet connection.");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Scan address →";
+  }
+}
+byId("urlButton").addEventListener("click", scanUrl);
+byId("url").addEventListener("keydown", event => {
+  if (event.key === "Enter") scanUrl();
+});
+async function checkScannerService() {
+  const status = byId("scannerServiceStatus");
+  try {
+    const response = await fetch("/api/health");
+    const data = await response.json();
+    status.textContent = data.configured
+      ? "Scanner service connected · URLhaus API key configured"
+      : "Scanner service running · API key not configured yet";
+  } catch {
+    status.textContent = "Scanner service not connected · Start TrustGuard using the supplied server instructions";
+  }
+}
+checkScannerService();
+byId("messageButton").addEventListener("click", () => {
+  const text = byId("messageText").value.trim();
+  const out = byId("messageResult");
+  if (!text) return resultBox(out,"warn","Paste a message first","Remove private information before checking.");
+  const checks = [
+    [/urgent|immediately|act now|within \d+ hours|last warning|final notice/i,"Pressure to act quickly"],
+    [/password|one[- ]time code|otp|verification code|recovery phrase/i,"A request involving a password or security code"],
+    [/prize|winner|claim your|you have won|free gift/i,"An unexpected prize or reward"],
+    [/send money|pay now|transfer|processing fee|unlock your account/i,"A payment or account-unlocking request"],
+    [/click here|tap this link|verify your account|confirm your details/i,"A request to click or submit personal details"],
+    [/gift card|crypto|cryptocurrency|bitcoin/i,"A request involving gift cards or cryptocurrency"]
+  ];
+  const found = checks.filter(([pattern]) => pattern.test(text)).map(([,label]) => label);
+  if (found.length) resultBox(out,"bad","Potential warning signs found",found.join("; ")+". Don't share codes or money. Verify the sender through a separate official channel. This check can miss scams and flag genuine messages.");
+  else resultBox(out,"safe","No listed wording pattern found","That does not prove the message is genuine. Check the sender and verify unexpected requests independently.");
+});
+</script>
+</body>
+</html>
